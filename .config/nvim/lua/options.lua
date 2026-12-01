@@ -41,6 +41,7 @@ vim.opt.sidescrolloff = 5
 -- Buffer and swapfile settings
 vim.opt.hidden = true
 vim.opt.swapfile = false
+vim.opt.writebackup = false
 
 -- Line wrapping
 vim.opt.wrap = false
@@ -73,9 +74,9 @@ vim.opt.cmdheight = 0
 vim.opt.showcmd = true
 vim.opt.showmode = true -- change to false after
 vim.opt.showmatch = true
-vim.opt.updatetime = 500
-vim.opt.timeoutlen = 800
-vim.opt.ttimeoutlen = 100
+vim.opt.updatetime = 300
+vim.opt.timeoutlen = 500
+vim.opt.ttimeoutlen = 0
 
 -- Show signs on the left
 vim.opt.signcolumn = 'yes'
