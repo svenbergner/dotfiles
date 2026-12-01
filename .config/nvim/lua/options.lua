@@ -9,7 +9,7 @@ vim.opt.exrc = true
 vim.opt.termguicolors = true
 vim.opt.background = "dark"
 
--- Enable mouse support
+-- Enable mouse support in all modes
 vim.opt.mouse = 'a'
 
 vim.opt.guicursor = {
