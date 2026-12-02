@@ -1,5 +1,5 @@
 -- Set Vim language explicitly to English for easier usage with tutorials
-vim.api.nvim_exec2("language en_US.UTF-8", { output = true })
+vim.api.nvim_exec2('language en_US.UTF-8', { output = true })
 
 vim.opt.compatible = false
 vim.opt.confirm = true
@@ -7,18 +7,18 @@ vim.opt.confirm = true
 vim.opt.exrc = true
 
 vim.opt.termguicolors = true
-vim.opt.background = "dark"
+vim.opt.background = 'dark'
 
 -- Enable mouse support in all modes
 vim.opt.mouse = 'a'
 
 vim.opt.guicursor = {
-	"n-v-c:block",                           -- Normal, visual, command-line: block cursor
-	"i-ci-ve:ver25",                         -- Insert, command-line insert, visual-exclude: vertical bar cursor with 25% width
-	"r-cr:hor20",                            -- Replace, command-line replace: horizontal bar cursor with 20% height
-	"o:hor50",                               -- Operator-pending: horizontal bar cursor with 50% height
-	"a:blinkwait700-blinkoff400-blinkon250", -- All modes: blinking settings
-	"sm:block-blinkwait175-blinkoff150-blinkon175", -- Show match: block cursor with specific blinking settings
+   'n-v-c:block', -- Normal, visual, command-line: block cursor
+   'i-ci-ve:ver25', -- Insert, command-line insert, visual-exclude: vertical bar cursor with 25% width
+   'r-cr:hor20', -- Replace, command-line replace: horizontal bar cursor with 20% height
+   'o:hor50', -- Operator-pending: horizontal bar cursor with 50% height
+   'a:blinkwait700-blinkoff400-blinkon250', -- All modes: blinking settings
+   'sm:block-blinkwait175-blinkoff150-blinkon175', -- Show match: block cursor with specific blinking settings
 }
 
 -- Show the current line number and relative line numbers
@@ -26,7 +26,7 @@ vim.opt.number = true
 vim.opt.relativenumber = true
 
 -- Enable virtual editing in block mode
-vim.opt.virtualedit = "block"
+vim.opt.virtualedit = 'block'
 
 -- Tab settings
 vim.opt.expandtab = true
@@ -55,16 +55,17 @@ vim.opt.splitright = true
 vim.opt.cursorline = true
 
 -- Enable syntax highlighting
-vim.opt.syntax = "on"
+vim.opt.syntax = 'on'
 
 -- Show tab stops, trailing whitespace, and line endings
 vim.opt.list = true
 vim.opt.listchars = { tab = '> ', trail = '~', eol = '↲', extends = '→', precedes = '←', space = '∙' }
 
 -- File search settings
+vim.opt.path:append('**')
 vim.opt.ignorecase = true
 vim.opt.smartcase = true -- Override the 'ignorecase' option if the search pattern contains uppercase characters
-vim.opt.hlsearch = true  -- Highlight search results
+vim.opt.hlsearch = true -- Highlight search results
 vim.opt.incsearch = true
 vim.opt.history = 1000
 
@@ -87,21 +88,21 @@ vim.opt.completeopt = 'menu,menuone,fuzzy,noinsert'
 -- Wild menu settings
 vim.opt.wildmenu = true
 vim.opt.wildmode = "longest:full"
-vim.opt.wildignore:append({ "*.docx", "*.jpg", "*.png", "*.gif", "*.pdf", "*.pyc", "*.exe", "*.flv", "*.img", "*.xlsx" })
+vim.opt.wildignore:append({ '*.docx', '*.jpg', '*.png', '*.gif', '*.pdf', '*.pyc', '*.exe', '*.flv', '*.img', '*.xlsx' })
 
 -- Spell checking settings
 -- Manual download at http://ftp.vim.org/vim/runtime/spell/
 if vim.fn.has('linux') then
-	vim.opt.spelllang = 'de,en'
+   vim.opt.spelllang = 'de,en'
 else
-	vim.opt.spelllang = 'de_de,en_gb'
+   vim.opt.spelllang = 'de_de,en_gb'
 end
 vim.opt.spell = true
-vim.cmd("highlight SpellBad cterm=bold,undercurl gui=bold,undercurl guisp=Red")
+vim.cmd('highlight SpellBad cterm=bold,undercurl gui=bold,undercurl guisp=Red')
 
 -- Undo settings
-local prefix = vim.fn.expand("~/.local/state/undo/")
-vim.opt.undodir = { prefix .. "nvim/" }
+local prefix = vim.fn.expand('~/.local/state/undo/')
+vim.opt.undodir = { prefix .. 'nvim/' }
 vim.opt.undofile = true
 
 vim.opt.sessionoptions = 'buffers,curdir,folds,help,tabpages,winsize,localoptions'
