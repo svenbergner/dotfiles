@@ -29,6 +29,8 @@ return {
          -- Move to previous/next
          map('n', '<M-,>', '<Cmd>BufferPrevious<CR>', { noremap = true, silent = true, desc = 'Goto previous buffer' })
          map('n', '<M-.>', '<Cmd>BufferNext<CR>', { noremap = true, silent = true, desc = 'Goto next buffer' })
+         map('n', '<S-Tab>', '<Cmd>BufferPrevious<CR>', { noremap = true, silent = true, desc = 'Goto previous buffer' })
+         map('n', '<Tab>', '<Cmd>BufferNext<CR>', { noremap = true, silent = true, desc = 'Goto next buffer' })
 
          -- Re-order to previous/next
          map(
