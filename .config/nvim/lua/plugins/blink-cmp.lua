@@ -159,16 +159,23 @@ return {
       },
       cmdline = {
          keymap = {
-            ['<Tab>'] = {
+            ['<Tab>'] = { 'insert_next', 'fallback' },
+            ['<S-Tab>'] = { 'insert_prev', 'fallback' },
+            ['<Space>'] = {
                function(cmp)
-                  if cmp.is_ghost_text_visible() then
-                     return cmp.accept()
+                  if not cmp.is_menu_visible() then
+                     return
                   end
+                  return cmp.select_and_accept({
+                     callback = function()
+                        vim.api.nvim_feedkeys(' ', 'n', false)
+                     end,
+                  })
                end,
-               'show_and_insert',
-               'select_next',
+               'fallback',
             },
-            ['<S-Tab>'] = { 'show_and_insert', 'select_prev' },
+            ['<CR>'] = { 'select_and_accept', 'fallback' },
+            ['<Right>'] = { 'select_and_accept', 'fallback' },
             ['<down>'] = { 'select_next', 'fallback' },
             ['<up>'] = { 'select_prev', 'fallback' },
          },

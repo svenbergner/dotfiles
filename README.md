@@ -27,6 +27,12 @@ My config files
 After using several IDEs and Vim I ended up using Neovim as my PDE (Personal Development Environment.)
 [Neovim Readme](.config/nvim/README.md)
 
+In Neovim's command line, `Tab` / `Shift+Tab` cycle through completion candidates.
+`Return` and `Right` accept the current candidate without executing the command.
+With the completion menu open, `Space` accepts the candidate and appends a space;
+without the menu, it inserts a normal space. Without an active completion,
+`Return` executes the command and `Right` moves the cursor as usual.
+
 ### lazygit
 My preferred way to deal with my git repos. I even have a neovim plugin to have it all the time right at my
 fingertips.
