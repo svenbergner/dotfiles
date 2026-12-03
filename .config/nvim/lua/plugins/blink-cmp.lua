@@ -174,7 +174,7 @@ return {
                end,
                'fallback',
             },
-            ['<CR>'] = { 'select_and_accept', 'fallback' },
+            ['<CR>'] = { 'select_accept_and_enter', 'fallback' },
             ['<Right>'] = { 'select_and_accept', 'fallback' },
             ['<down>'] = { 'select_next', 'fallback' },
             ['<up>'] = { 'select_prev', 'fallback' },
