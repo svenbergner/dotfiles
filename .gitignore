@@ -7,3 +7,4 @@ Library/Application Support/nushell/history.txt
 nvim-pack-lock.json
 /.config/github-copilot
 .DS_Store
+**/lazygit/state.yml.lock
