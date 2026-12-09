@@ -28,8 +28,9 @@ After using several IDEs and Vim I ended up using Neovim as my PDE (Personal Dev
 [Neovim Readme](.config/nvim/README.md)
 
 In Neovim's command line, `Tab` / `Shift+Tab` cycle through completion candidates.
-`Return` accepts the current candidate (or the first candidate if none is selected)
-and executes the command immediately. `Right` accepts the candidate without executing.
+`Return` accepts an explicitly selected candidate and executes the command immediately.
+Without a selection, it executes the command as typed, preserving native abbreviations
+such as `:w` (`:write`) and `:wa` (`:wall`). `Right` accepts a candidate without executing.
 With the completion menu open, `Space` accepts the candidate and appends a space;
 without the menu, it inserts a normal space. Without an active completion,
 `Return` executes the command and `Right` moves the cursor as usual.
