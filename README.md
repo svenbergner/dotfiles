@@ -6,6 +6,7 @@
     - [Neovim lua config](#neovim-lua-config)
     - [lazygit](#lazygit)
     - [wezterm](#wezterm)
+    - [Rex](#rex)
     - [eza](#eza)
     - [zoxide](#zoxide)
     - [delta](#delta)
@@ -59,6 +60,86 @@ Following points were my reason to switch:
 needs its WezTerm backend in both Neovim and WezTerm. After updating the dotfiles,
 restart WezTerm and Neovim so both plugins load. If navigation does not cross a
 pane boundary, run `:checkhealth smart-splits` in Neovim.
+
+### Rex
+
+[The Rex configuration](.config/rex/init.lua) ports the supported parts of the
+WezTerm setup to Rex for Mac. Validated with Rex app 1.0.1-preview.2 and server
+CLI 1.0.2-preview.2; WezTerm remains unchanged.
+
+Install Rex separately from [the official site](https://www.superlogical.com/rex/).
+The layouts require the existing repositories below `~/Repos`, `nvim`, and
+`fastfetch`; the commands and JetBrainsMono Nerd Font are already in the Brewfile.
+Link the configuration using the [Stow workflow](#stow), checking conflicts first
+with `stow --simulate --verbose .`. Rex reads `~/.config/rex/init.lua` by default;
+`XDG_CONFIG_HOME` or `REX_CONFIG` can override that location.
+
+Validate from the repository root without changing the running configuration:
+
+```bash
+rex --autostart=false config check .config/rex/init.lua --json
+```
+
+If `rex` is not on `PATH`, the current beta bundles it at
+`/Applications/Rex Beta.app/Contents/Helpers/Rex Server.rex/Contents/MacOS/rex`.
+After linking and checking, explicitly activate it with
+`rex --autostart=false config reload`. Rex does not watch the file for changes.
+Loading/reloading only registers bindings and actions: it does not open sessions
+or launch programs.
+
+`Leader` below means press `Ctrl+s`, release it, then press the listed key.
+`Esc` cancels a pending sequence; WezTerm's 1000 ms leader timeout is not configured.
+
+| Keys | Action |
+| --- | --- |
+| Leader `p` / `d` | Open Personal / Development layout |
+| Leader `Space` | Command palette |
+| Leader `w` | Session switcher |
+| Leader `c` | Rex copy mode (native selection/copy bindings) |
+| Leader `s` / `v` | Split below / right |
+| Leader `q` / `z` | Close / zoom pane |
+| Leader `h/j/k/l` | Focus pane left/down/up/right |
+| `Alt+h/j/k/l` | Resize pane by 1 percent |
+| Leader `Ctrl+r` | Resize mode: `h/j/k/l`, then `Esc` or `Enter` to exit |
+| Leader `m` | Move-tab mode: `h/j` backward, `k/l` forward; `Esc` or `Enter` to exit |
+| Leader `t` / `e` | New / rename tab |
+| Leader `1`–`9` | Select tab by 1-based index |
+| `Cmd+Left/Right` | Previous / next tab |
+| `Ctrl+Shift+Left/Right` | Move tab backward / forward |
+| `Cmd+Up/Down` | Next / previous session |
+| `F11` | Toggle fullscreen (`Alt+Enter` is unbound) |
+| Leader `Ctrl+s`, `Ctrl+l`, or `Ctrl+k` | Send that control key to the terminal |
+
+The palette actions **Open Personal Layout** and **Open Development Layout**
+reuse an existing session with the matching label without resetting tabs, focus,
+or programs. Duplicate labels produce an error rather than choosing arbitrarily.
+For a new session, Personal creates the five WezTerm tabs and focuses Dotfiles;
+Development creates its eight tabs and focuses SSE master. Each tab contains one
+shell pane. The original working directories are retained; all tabs start `nvim`
+except Development's Shell tab, which runs `fastfetch`. Updates stays disabled.
+Session creation is atomic: a failed tab does not leave a partial session.
+
+For appearance, explicitly run **Apply WezTerm Appearance Basics** in the palette.
+It persistently sets JetBrainsMono Nerd Font Propo Medium, dark appearance, a top
+toolbar, and hidden pane headers. Nothing changes visually just by loading the
+file. Import `GruvboxDark.itermcolors` through Rex's theme settings and select it
+manually; also adjust font size/line height and pane padding there. WezTerm's font
+scale of 1.2 has no direct size equivalent here.
+
+Differences intentionally left out of this port:
+
+- No Smart-Splits bridge: `Ctrl+h/j/k/l` is left to Neovim; use Leader navigation
+  to cross Rex panes. Resize steps are percentages rather than WezTerm cells.
+- Custom tab titles/status rendering, background images/toggling, inactive-pane
+  dimming, borders, bells, scrollback limits, FPS, and graphics settings are not
+  reproduced by this file.
+- Pane rotation, screen-filling window sizing, and emulator-specific window
+  resizing (`Leader+R/f/r/b/B` in WezTerm) are not mapped. Close confirmation and
+  copy-mode details follow Rex behavior rather than emulating WezTerm.
+- `scripts/nvim-open` and SonarQube's **Open in IDE** still depend on WezTerm;
+  this port does not replace that integration or its workspace-switch event.
+- Session actions use the server's `HOME`; the personal layouts target a local
+  Mac server, not arbitrary remote hosts or Windows paths.
 
 ### eza
 A modern replacement for the ls command. It is written in rust and has a lot of features.
