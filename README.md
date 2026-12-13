@@ -126,6 +126,22 @@ file. Import `GruvboxDark.itermcolors` through Rex's theme settings and select i
 manually; also adjust font size/line height and pane padding there. WezTerm's font
 scale of 1.2 has no direct size equivalent here.
 
+#### Backgrounds
+
+Rex app 1.0.1-preview.2 exposes no background-image setting in its client action
+catalog, and the documented Lua API provides none. The WezTerm backgrounds
+(`OnoSendaiCyberspace7.jpg` at half size in the top-right corner and the alternative
+`Matrix-Wallpaper.gif`, both with brightness 0.3) therefore cannot currently be
+ported through the supported configuration API. Image placement, layering, GIF
+playback, and the background toggle remain WezTerm-only; no nonfunctional Rex
+bindings or duplicate image files are added.
+
+The [Mac settings reference](https://www.superlogical.com/rex/docs/reference/mac-settings#override-window-appearance)
+describes transparency, blur, saturation, and brightness of the **desktop behind
+the window**, not a terminal background image. Those controls are not an equivalent
+replacement. `rex.set` currently configures resume rules, not arbitrary Ghostty
+or appearance options.
+
 Differences intentionally left out of this port:
 
 - No Smart-Splits bridge: `Ctrl+h/j/k/l` is left to Neovim; use Leader navigation
