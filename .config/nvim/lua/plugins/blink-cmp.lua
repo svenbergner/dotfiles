@@ -174,12 +174,30 @@ return {
                end,
                'fallback',
             },
-            ['<CR>'] = { 'accept_and_enter', 'fallback' },
+            ['<CR>'] = {
+               function(cmp)
+                  if vim.fn.getcmdtype() ~= ':' or cmp.get_selected_item() then
+                     return
+                  end
+                  local valid = pcall(vim.api.nvim_parse_cmd, vim.fn.getcmdline(), {})
+                  if not valid then
+                     return cmp.select_accept_and_enter()
+                  end
+               end,
+               'accept_and_enter',
+               'fallback',
+            },
             ['<Right>'] = { 'select_and_accept', 'fallback' },
             ['<down>'] = { 'select_next', 'fallback' },
             ['<up>'] = { 'select_prev', 'fallback' },
          },
          completion = {
+            list = {
+               selection = {
+                  preselect = false,
+                  auto_insert = false,
+               },
+            },
             menu = {
                auto_show = function()
                   return vim.fn.getcmdtype() == ':'
