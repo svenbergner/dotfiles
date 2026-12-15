@@ -29,7 +29,7 @@ M.setup_layout = function(wezterm)
 
       local activatedTab = M.addTab(window, home_dir .. '/Repos/SSE/Dev', 'SSE master', 'nvim\n')
       M.addTab(window, home_dir .. '/Repos/SSE-helpjson/Dev', 'SSE helpjson', 'nvim\n')
-      M.addTab(window, home_dir .. '/Repos/steuertipps_app', 'SSEOnline', 'nvim\n')
+      M.addTab(window, home_dir .. '/Repos/steuertipps_flutter_mono', 'SSEOnline', 'nvim\n')
       M.addTab(window, home_dir .. '/Repos/Content/StP/repo', 'Content StP repo', 'nvim\n')
       M.addTab(window, home_dir .. '/Repos/Content/StP/32', 'Content StP 32', 'nvim\n')
       M.addTab(window, home_dir .. '/Repos/SSE/Tools', 'Tools', 'nvim\n')
