@@ -9,3 +9,4 @@ nvim-pack-lock.json
 .DS_Store
 **/lazygit/state.yml.lock
 **/lazygit/state.yml
+/.config/raycast
