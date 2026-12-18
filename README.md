@@ -15,6 +15,7 @@
   - [Colors](#colors)
   - [Scripts](#scripts)
     - [cht.sh](#chtsh)
+    - [macos-disable-ctrl-f7](#macos-disable-ctrl-f7)
     - [nvim-open](#nvim-open)
   - [Fallback config](#fallback-config)
     - [vimrc](#vimrc)
@@ -27,6 +28,10 @@ My config files
 ### Neovim lua config
 After using several IDEs and Vim I ended up using Neovim as my PDE (Personal Development Environment.)
 [Neovim Readme](.config/nvim/README.md)
+
+On macOS, the `Ctrl+F7` keyboard navigation shortcut can also intercept
+`Ctrl+Shift+F7`, which opens the CMake preset and target picker in Normal mode
+(`:RunCMakeBuildWithTarget`). On a new Mac, [disable the system shortcut](#macos-disable-ctrl-f7).
 
 In Neovim's command line, `Tab` / `Shift+Tab` cycle through completion candidates.
 `Return` accepts an explicitly selected candidate and executes the command immediately.
@@ -193,6 +198,24 @@ I use these colors in my wezterm statusbar, lazygit, bat, delta and neovim.
 ### cht.sh
 
 This script can be used to look up information from the cht.sh website.
+
+### macos-disable-ctrl-f7
+
+Close System Settings and run this once from the repository root as your usual user:
+
+```sh
+./scripts/macos-disable-ctrl-f7
+```
+
+The script disables the macOS `Ctrl+F7` shortcut (`AppleSymbolicHotKeys` entry `13`)
+and skips it if already disabled or reassigned. If the change does not take effect
+immediately, log out and back in.
+
+To do this manually, open **System Settings → Keyboard → Keyboard Shortcuts → Keyboard**
+and uncheck `⌃F7`. Check it again to restore the shortcut.
+
+To verify, run `:echo keytrans(getcharstr())` in Neovim, then press `Ctrl+Shift+F7`.
+Both `<F43>` and `<C-S-F7>` are mapped to the CMake picker.
 
 ### nvim-open
 
