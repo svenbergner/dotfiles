@@ -261,3 +261,7 @@ eval "$(mise activate zsh)"
 
 eval $(starship completions zsh)
 export PATH="$PATH:$HOME/.local/bin"
+
+if [[ -f ~/python.venv/bin/activate ]] then
+  source ~/python.venv/bin/activate
+fi
