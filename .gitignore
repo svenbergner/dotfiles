@@ -11,3 +11,4 @@ nvim-pack-lock.json
 **/lazygit/state.yml
 /.config/raycast
 /.config/openlogi
+/.config/opencode
