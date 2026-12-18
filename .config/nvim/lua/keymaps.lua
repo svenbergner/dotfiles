@@ -136,13 +136,25 @@ vim.keymap.set('n', '<leader>mm', '<CMD>Mason<CR>', { silent = true, desc = '[m]
 vim.keymap.set('n', '<leader>mu', '<CMD>MasonUpdate<CR>', { silent = true, desc = '[m]ason [u]pdate' })
 
 -- Vim Package Manager
-vim.keymap.set('n', '<leader>vu', function() vim.pack.update() end, { silent = true, desc = '[v]im pack [u]pdate' })
+vim.keymap.set('n', '<leader>vu', function()
+   vim.pack.update()
+end, { silent = true, desc = '[v]im pack [u]pdate' })
 
 -- Yank mappings
 vim.keymap.set('n', '<leader>yf', '<cmd>let @"=@%<CR>', { silent = true, desc = '[y]ank [f]ilename' })
 vim.keymap.set('n', '<leader>yF', '<cmd>let @+=@%<CR>', { silent = true, desc = '[y]ank [F]ilename to clipboard' })
-vim.keymap.set('n', '<leader>yp', '<cmd>let @"=expand("%:p")<CR>', { silent = true, desc = '[y]ank absolute file[p]ath' })
-vim.keymap.set('n', '<leader>yP', '<cmd>let @+=expand("%:p")<CR>', { silent = true, desc = '[y]ank absolute file[P]ath to clipboard' })
+vim.keymap.set(
+   'n',
+   '<leader>yp',
+   '<cmd>let @"=expand("%:p")<CR>',
+   { silent = true, desc = '[y]ank absolute file[p]ath' }
+)
+vim.keymap.set(
+   'n',
+   '<leader>yP',
+   '<cmd>let @+=expand("%:p")<CR>',
+   { silent = true, desc = '[y]ank absolute file[P]ath to clipboard' }
+)
 vim.keymap.set('n', '<leader>yb', ':%y<CR>', { silent = true, desc = '[y]ank [b]uffer content' })
 vim.keymap.set('n', '<leader>yB', ':%y+<CR>', { silent = true, desc = '[y]ank [B]uffer content to the clipboard' })
 -- vim.keymap.set('n', '<leader>y', '', { silent = false, desc = '[y]ank []' })
@@ -205,3 +217,11 @@ vim.keymap.set(
 
 -- Follow link in neovim help files
 vim.keymap.set('n', 'gl', '<C-]>', { desc = '[g]oto [l]ink in help files' })
+
+-- Esc+ (clears hlsearch & multicursors)
+local mc_ns = vim.api.nvim_create_namespace('nvim.multicursor') -- find ID of nvim.multicursor namespace
+vim.keymap.set('n', '<Esc>', function() -- bind <Esc> in Normal mode to the following function
+   vim.cmd('noh') -- preserve default behavior, run `:nohlsearch` turning off highlighted search results
+   vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1) -- remove every extmark (cursor) in the ns from buffer 0 (current), lines 0 through -1 (start to end)
+   return '<Esc>' -- with `expr = true` the string the function returns is what Neovim actually "types"
+end, { expr = true, desc = 'Esc+: clear hlsearch and multicursors' })
