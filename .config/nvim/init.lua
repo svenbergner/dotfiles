@@ -75,4 +75,12 @@ require('lazy').setup({
    ui = {
       border = 'rounded',
    },
+   performance = {
+      rtp = {
+         -- lazy.nvim sources runtime plugins alphabetically, so netrwPlugin.vim would run after
+         -- plugin/dir.lua and re-register netrw's FileExplorer autocmds over the builtin nvim.dir
+         -- explorer. Netrw stays available on demand via `:packadd netrw`.
+         disabled_plugins = { 'netrwPlugin' },
+      },
+   },
 })
