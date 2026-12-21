@@ -128,6 +128,8 @@ alias bbl='brew bundle list'
 alias bbr='brew bundle remove'
 alias bbu='echo "Updating Brewfile..." && brew bundle dump --force && echo "Brewfile updated!" || echo "Failed to update Brewfile."'
 
+alias cdir='cd "${_%/*}"'
+
 # Flutter aliases
 alias flutter='flutter --no-version-check'
 alias flutterrebuild='fvm flutter clean && fvm flutter pub get && fvm dart run build_runner build --delete-conflicting-outputs'
