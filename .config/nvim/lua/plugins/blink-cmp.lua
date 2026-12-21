@@ -163,10 +163,12 @@ return {
             ['<S-Tab>'] = { 'insert_prev', 'fallback' },
             ['<Space>'] = {
                function(cmp)
-                  if not cmp.is_menu_visible() then
+                  -- Only accept an explicitly selected item; otherwise insert a plain space so that
+                  -- e.g. `:e .` is not expanded to the first match.
+                  if not cmp.is_menu_visible() or not cmp.get_selected_item() then
                      return
                   end
-                  return cmp.select_and_accept({
+                  return cmp.accept({
                      callback = function()
                         vim.api.nvim_feedkeys(' ', 'n', false)
                      end,
