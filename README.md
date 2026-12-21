@@ -234,6 +234,11 @@ at the `Repos` directory, for example `Repos/SSE/Dev`.
 Connected Mode is enabled only for `~/Repos/SSE/Dev`; SonarLint analyzes all
 other projects in local mode.
 
+If **Open in IDE** does nothing, restart the Neovim instance. SonarLint handles
+these requests one at a time, so one request to SonarQube that hangs blocks all
+the ones after it. The configuration limits each HTTP response to two minutes
+so the queue clears without a restart.
+
 Within a SonarLint-enabled buffer, `<leader>cq` opens the SonarQube issue on the
 current line or falls back to the bound project's dashboard.
 

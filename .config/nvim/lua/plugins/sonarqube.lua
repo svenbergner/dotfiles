@@ -143,6 +143,12 @@ return {
          on_exit = function(_, _, client_id)
             forget_client(client_id)
          end,
+         -- SonarLint sets no HTTP response timeout by default. A stalled SonarQube request, for
+         -- example after sleep or a VPN change, blocks the single-threaded "Open in IDE" handler
+         -- until the server restarts. Server-sent event streams override this timeout.
+         cmd_env = {
+            JDK_JAVA_OPTIONS = vim.trim((vim.env.JDK_JAVA_OPTIONS or '') .. ' -Dsonarlint.http.responseTimeout=PT2M'),
+         },
          cmd = {
             'sonarlint-language-server',
             '-stdio',
