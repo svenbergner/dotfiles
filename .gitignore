@@ -12,3 +12,4 @@ nvim-pack-lock.json
 /.config/raycast
 /.config/openlogi
 /.config/opencode
+/.config/jgit/config
