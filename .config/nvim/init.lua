@@ -63,14 +63,19 @@ require('lazy').setup({
       path = '~/Repos/',
    },
    checker = {
-      enable = true,
+      enabled = true,
+   },
+   pkg = {
+      -- packspec (pkg.json) is disabled because nvim-dap-view ships a pkg.json whose `dependencies` list
+      -- lazy.nvim cannot parse. The resulting error aborts `:Lazy update` before the build and log steps run.
+      sources = { 'lazy', 'rockspec' },
    },
    install = {
       missing = true,
       colorscheme = { 'gruvbox' },
    },
    change_detection = {
-      enable = true,
+      enabled = true,
    },
    ui = {
       border = 'rounded',
