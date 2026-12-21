@@ -26,7 +26,16 @@ return {
    ---@type avante.Config
    opts = {
       instructions_file = 'AGENTS.md',
-      provider = 'copilot',
+      provider = 'claude-code',
+      acp_providers = {
+         -- Merged with Avante's default claude-code ACP provider (claude-agent-acp).
+         ['claude-code'] = {
+            env = {
+               ANTHROPIC_MODEL = 'claude-opus-5-5',
+               CLAUDE_CODE_EFFORT_LEVEL = 'high',
+            },
+         },
+      },
       providers = {
          copilot = {
             model = 'gpt-6.1-sol',

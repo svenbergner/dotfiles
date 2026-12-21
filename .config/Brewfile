@@ -291,6 +291,8 @@ cask "audacity"
 cask "balenaetcher"
 # E-books management software
 cask "calibre"
+# Anthropic's agentic coding tool that lives in your terminal
+cask "claude-code"
 # OpenAI's coding agent that runs in your terminal
 cask "codex"
 # Brings the power of Copilot coding agent directly to your terminal
@@ -324,4 +326,5 @@ cask "virtualbuddy"
 cask "vlc"
 # GPU-accelerated cross-platform terminal emulator and multiplexer
 cask "wezterm@nightly"
+npm "@agentclientprotocol/claude-agent-acp"
 npm "neovim"
