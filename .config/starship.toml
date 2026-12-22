@@ -23,12 +23,13 @@ $git_status\
 $line_break$status$character"""
 
 # Language and version of the current project, only shown if matching files are found.
-# Mirror image of the left prompt. The segments vary per project, so each one starts with an
-# arrow on the background of the previous segment (prev_bg). (...) hides the caps if it is empty.
+# As in the Gruvbox Rainbow preset, all of them share one blue block, so the color transitions
+# do not depend on which modules are shown. (...) hides the caps if it is empty.
+# Each module starts with a thin separator in the previous text color (prev_fg). For the first
+# module that is the blue of the cap, which makes its separator invisible.
 right_format = """
 (\
-[](color_aqua)\
-[](bg:color_aqua)\
+[](color_blue)\
 $python\
 ${custom.flutter}\
 $cmake\
@@ -40,7 +41,7 @@ $rust\
 $golang\
 ${custom.bash}\
 ${custom.yaml}\
-[](fg:color_orange bg:prev_bg)\
+[](fg:color_orange bg:color_blue)\
 [](color_orange)\
 )"""
 
@@ -99,53 +100,53 @@ vimcmd_visual_symbol = '[](bold fg:color_yellow)'
 
 [python]
 symbol = ' Python'
-style = 'bg:color_yellow'
-format = '[](fg:color_yellow bg:prev_bg)[ $symbol( $version) ](fg:color_fg0 $style)'
+style = 'bg:color_blue'
+format = '[](fg:prev_fg bg:color_blue)[ $symbol( $version) ](fg:color_fg0 $style)'
 version_format = '${raw}'
 # Ignore the globally activated venv, otherwise Python would show up everywhere
 detect_env_vars = []
 
 [cmake]
 symbol = ' CMake'
-style = 'bg:color_aqua'
-format = '[](fg:color_aqua bg:prev_bg)[ $symbol( $version) ](fg:color_fg0 $style)'
+style = 'bg:color_blue'
+format = '[](fg:prev_fg bg:color_blue)[ $symbol( $version) ](fg:color_fg0 $style)'
 version_format = '${raw}'
 
 # No version for C and C++: querying the compiler is slow (C++ runs into the timeout)
 [cpp]
 symbol = ' C++'
-style = 'bg:color_yellow'
-format = '[](fg:color_yellow bg:prev_bg)[ $symbol ](fg:color_fg0 $style)'
+style = 'bg:color_blue'
+format = '[](fg:prev_fg bg:color_blue)[ $symbol ](fg:color_fg0 $style)'
 disabled = false
 
 [c]
 symbol = ' C'
-style = 'bg:color_aqua'
-format = '[](fg:color_aqua bg:prev_bg)[ $symbol ](fg:color_fg0 $style)'
+style = 'bg:color_blue'
+format = '[](fg:prev_fg bg:color_blue)[ $symbol ](fg:color_fg0 $style)'
 detect_extensions = ['c']
 
 [lua]
 symbol = ' Lua'
-style = 'bg:color_yellow'
-format = '[](fg:color_yellow bg:prev_bg)[ $symbol( $version) ](fg:color_fg0 $style)'
+style = 'bg:color_blue'
+format = '[](fg:prev_fg bg:color_blue)[ $symbol( $version) ](fg:color_fg0 $style)'
 version_format = '${raw}'
 
 [nodejs]
 symbol = ' Node'
-style = 'bg:color_yellow'
-format = '[](fg:color_yellow bg:prev_bg)[ $symbol( $version) ](fg:color_fg0 $style)'
+style = 'bg:color_blue'
+format = '[](fg:prev_fg bg:color_blue)[ $symbol( $version) ](fg:color_fg0 $style)'
 version_format = '${raw}'
 
 [rust]
 symbol = '󱘗 Rust'
-style = 'bg:color_yellow'
-format = '[](fg:color_yellow bg:prev_bg)[ $symbol( $version) ](fg:color_fg0 $style)'
+style = 'bg:color_blue'
+format = '[](fg:prev_fg bg:color_blue)[ $symbol( $version) ](fg:color_fg0 $style)'
 version_format = '${raw}'
 
 [golang]
 symbol = ' Go'
-style = 'bg:color_aqua'
-format = '[](fg:color_aqua bg:prev_bg)[ $symbol( $version) ](fg:color_fg0 $style)'
+style = 'bg:color_blue'
+format = '[](fg:prev_fg bg:color_blue)[ $symbol( $version) ](fg:color_fg0 $style)'
 version_format = '${raw}'
 
 # Flutter version pinned by fvm: read from the closest .fvmrc, much faster than calling fvm.
@@ -163,8 +164,8 @@ version=
 if [ -n "$version" ]; then echo "Flutter $version"; else echo "Dart"; fi
 '''
 symbol = ' '
-style = 'bg:color_aqua'
-format = '[](fg:color_aqua bg:prev_bg)[ $symbol$output ](fg:color_fg0 $style)'
+style = 'bg:color_blue'
+format = '[](fg:prev_fg bg:color_blue)[ $symbol$output ](fg:color_fg0 $style)'
 
 # Version of the first bash in PATH, macOS itself only ships 3.2
 [custom.bash]
@@ -173,8 +174,8 @@ detect_extensions = ['sh', 'bash']
 shell = ['bash', '--noprofile', '--norc']
 command = 'echo "${BASH_VERSINFO[0]}.${BASH_VERSINFO[1]}.${BASH_VERSINFO[2]}"'
 symbol = ' Bash'
-style = 'bg:color_aqua'
-format = '[](fg:color_aqua bg:prev_bg)[ $symbol( $output) ](fg:color_fg0 $style)'
+style = 'bg:color_blue'
+format = '[](fg:prev_fg bg:color_blue)[ $symbol( $output) ](fg:color_fg0 $style)'
 
 # pubspec.yaml is excluded, it already identifies a Flutter project
 [custom.yaml]
@@ -182,5 +183,5 @@ description = 'YAML files'
 detect_files = ['!pubspec.yaml']
 detect_extensions = ['yml', 'yaml']
 symbol = ' YAML'
-style = 'bg:color_yellow'
-format = '[](fg:color_yellow bg:prev_bg)[ $symbol ](fg:color_fg0 $style)'
+style = 'bg:color_blue'
+format = '[](fg:prev_fg bg:color_blue)[ $symbol ](fg:color_fg0 $style)'
