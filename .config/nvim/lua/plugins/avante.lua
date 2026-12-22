@@ -31,7 +31,7 @@ return {
          -- Merged with Avante's default claude-code ACP provider (claude-agent-acp).
          ['claude-code'] = {
             env = {
-               ANTHROPIC_MODEL = 'claude-opus-5-5',
+               ANTHROPIC_MODEL = 'claude-opus-5-6',
                CLAUDE_CODE_EFFORT_LEVEL = 'high',
             },
          },
