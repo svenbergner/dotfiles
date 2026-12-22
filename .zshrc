@@ -67,8 +67,6 @@ zinit ice depth=1
 zinit light jeffreytse/zsh-vi-mode
 
 eval "$(starship init zsh)"
-# No right_format configured, so skip the second starship call per prompt
-unset RPROMPT
 
 # History
 HISTSIZE=100000

@@ -22,6 +22,28 @@ $git_status\
 [ ](color_aqua)\
 $line_break$status$character"""
 
+# Language and version of the current project, only shown if matching files are found.
+# Mirror image of the left prompt. The segments vary per project, so each one starts with an
+# arrow on the background of the previous segment (prev_bg). (...) hides the caps if it is empty.
+right_format = """
+(\
+[](color_aqua)\
+[](bg:color_aqua)\
+$python\
+${custom.flutter}\
+$cmake\
+$cpp\
+$c\
+$lua\
+$nodejs\
+$rust\
+$golang\
+${custom.bash}\
+${custom.yaml}\
+[](fg:color_orange bg:prev_bg)\
+[](color_orange)\
+)"""
+
 palette = 'gruvbox_dark'
 
 [palettes.gruvbox_dark]
@@ -74,3 +96,91 @@ vimcmd_replace_symbol = '[](bold fg:color_purple)'
 vimcmd_visual_symbol = '[](bold fg:color_yellow)'
 # insert_symbol = '[I](bold fg:color_blue)'
 # normal_symbol = '[N](bold fg:color_red)'
+
+[python]
+symbol = ' Python'
+style = 'bg:color_yellow'
+format = '[](fg:color_yellow bg:prev_bg)[ $symbol( $version) ](fg:color_fg0 $style)'
+version_format = '${raw}'
+# Ignore the globally activated venv, otherwise Python would show up everywhere
+detect_env_vars = []
+
+[cmake]
+symbol = ' CMake'
+style = 'bg:color_aqua'
+format = '[](fg:color_aqua bg:prev_bg)[ $symbol( $version) ](fg:color_fg0 $style)'
+version_format = '${raw}'
+
+# No version for C and C++: querying the compiler is slow (C++ runs into the timeout)
+[cpp]
+symbol = ' C++'
+style = 'bg:color_yellow'
+format = '[](fg:color_yellow bg:prev_bg)[ $symbol ](fg:color_fg0 $style)'
+disabled = false
+
+[c]
+symbol = ' C'
+style = 'bg:color_aqua'
+format = '[](fg:color_aqua bg:prev_bg)[ $symbol ](fg:color_fg0 $style)'
+detect_extensions = ['c']
+
+[lua]
+symbol = ' Lua'
+style = 'bg:color_yellow'
+format = '[](fg:color_yellow bg:prev_bg)[ $symbol( $version) ](fg:color_fg0 $style)'
+version_format = '${raw}'
+
+[nodejs]
+symbol = ' Node'
+style = 'bg:color_yellow'
+format = '[](fg:color_yellow bg:prev_bg)[ $symbol( $version) ](fg:color_fg0 $style)'
+version_format = '${raw}'
+
+[rust]
+symbol = '󱘗 Rust'
+style = 'bg:color_yellow'
+format = '[](fg:color_yellow bg:prev_bg)[ $symbol( $version) ](fg:color_fg0 $style)'
+version_format = '${raw}'
+
+[golang]
+symbol = ' Go'
+style = 'bg:color_aqua'
+format = '[](fg:color_aqua bg:prev_bg)[ $symbol( $version) ](fg:color_fg0 $style)'
+version_format = '${raw}'
+
+# Flutter version pinned by fvm: read from the closest .fvmrc, much faster than calling fvm.
+# Projects without fvm only show "Dart".
+[custom.flutter]
+description = 'Flutter version pinned by fvm'
+detect_files = ['pubspec.yaml', '.fvmrc']
+detect_extensions = ['dart']
+shell = ['sh']
+command = '''
+dir=$PWD
+while [ -n "$dir" ] && [ ! -f "$dir/.fvmrc" ]; do dir=${dir%/*}; done
+version=
+[ -n "$dir" ] && version=$(sed -n 's/.*"flutter" *: *"\([A-Za-z0-9._@/-]*\)".*/\1/p' "$dir/.fvmrc")
+if [ -n "$version" ]; then echo "Flutter $version"; else echo "Dart"; fi
+'''
+symbol = ' '
+style = 'bg:color_aqua'
+format = '[](fg:color_aqua bg:prev_bg)[ $symbol$output ](fg:color_fg0 $style)'
+
+# Version of the first bash in PATH, macOS itself only ships 3.2
+[custom.bash]
+description = 'Bash version'
+detect_extensions = ['sh', 'bash']
+shell = ['bash', '--noprofile', '--norc']
+command = 'echo "${BASH_VERSINFO[0]}.${BASH_VERSINFO[1]}.${BASH_VERSINFO[2]}"'
+symbol = ' Bash'
+style = 'bg:color_aqua'
+format = '[](fg:color_aqua bg:prev_bg)[ $symbol( $output) ](fg:color_fg0 $style)'
+
+# pubspec.yaml is excluded, it already identifies a Flutter project
+[custom.yaml]
+description = 'YAML files'
+detect_files = ['!pubspec.yaml']
+detect_extensions = ['yml', 'yaml']
+symbol = ' YAML'
+style = 'bg:color_yellow'
+format = '[](fg:color_yellow bg:prev_bg)[ $symbol ](fg:color_fg0 $style)'
