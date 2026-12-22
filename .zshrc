@@ -1,9 +1,13 @@
 # OPENSPEC:START
 # OpenSpec shell completions configuration
-fpath=('/Users/sven.bergner/.zsh/completions' $fpath)
-autoload -Uz compinit
-compinit
+# compinit runs once further down, after fpath is complete
+fpath=("$HOME/.zsh/completions" $fpath)
 # OPENSPEC:END
+
+# Completions installed by Homebrew, must be in fpath before compinit
+if [[ -d /opt/homebrew/share/zsh/site-functions ]]; then
+  fpath+=("/opt/homebrew/share/zsh/site-functions")
+fi
 
 # zinit zsh plugin manager
 # zinit home folder
@@ -17,11 +21,22 @@ fi
 # Source/Load zinit
 source "${ZINIT_HOME}/zinit.zsh"
 
-autoload -U compinit && compinit
+# Run compinit only once and rebuild the dump at most once a day.
+# Remove ~/.zcompdump to pick up new completions immediately.
+autoload -Uz compinit
+_zcompdump="${ZDOTDIR:-$HOME}/.zcompdump"
+_zcompdump_fresh=("$_zcompdump"(N.mh-24))
+if (( $#_zcompdump_fresh )); then
+  compinit -C -d "$_zcompdump"
+else
+  compinit -d "$_zcompdump"
+  touch "$_zcompdump"
+fi
+unset _zcompdump _zcompdump_fresh
 
 # Add in zsh plugins
 zinit wait lucid light-mode for \
-  atinit'zicompinit; zicdreplay' \
+  atinit'zicdreplay' \
     zdharma-continuum/fast-syntax-highlighting \
   zsh-users/zsh-completions \
   atload'_zsh_autosuggest_start' \
@@ -32,7 +47,6 @@ zinit wait lucid light-mode for \
 # Add in snippts
 zinit wait lucid light-mode for \
   OMZP::git \
-  OMZP::git-prompt \
   OMZP::sudo \
   OMZP::archlinux \
   OMZP::command-not-found \
@@ -47,16 +61,14 @@ ZSH_FZF_HISTORY_SEARCH_REMOVE_DUPLICATES=1
 
 # Show vi mode in prompt
 # https://github.com/jeffreytse/zsh-vi-mode
+# Yank to the system clipboard, the plugin detects pbcopy, wl-copy, xclip etc.
+ZVM_SYSTEM_CLIPBOARD_ENABLED=true
 zinit ice depth=1
 zinit light jeffreytse/zsh-vi-mode
 
-if [[ "$OSTYPE" == "darwin".* ]] then
-#    plugins+=(brew)
-  zinit snippet OMZP::brew
-  eval "$(/opt/homebrew/bin/brew shellenv)"
-fi
-
 eval "$(starship init zsh)"
+# No right_format configured, so skip the second starship call per prompt
+unset RPROMPT
 
 # History
 HISTSIZE=100000
@@ -88,7 +100,6 @@ export PATH="$PATH:$HOME/.local/bin"
 # Shell integrations
 source <(fzf --zsh)
 source <(zoxide init --cmd cd zsh)
-source <(gitleaks completion zsh)
 
 # -- Use fd instead of fzf --
 
@@ -154,15 +165,15 @@ export KEYTIMEOUT=1
 # Activate zmv
 autoload zmv
 
-# Press 'v' in normal mode to edit the command line in $EDITOR
-autoload edit-command-line
-# autoload -U edit-command-line
-zle -N edit-command-line
-bindkey -M vicmd v edit-command-line
-bindkey '^X^e' edit-command-line
+# # Press 'v' in normal mode to edit the command line in $EDITOR
+# autoload edit-command-line
+# # autoload -U edit-command-line
+# zle -N edit-command-line
+# bindkey -M vicmd v edit-command-line
+# bindkey '^X^e' edit-command-line
 
 # Insert git commit
-bindkey -s '^Xgc' 'git commit -m ""\C-b'
+# bindkey -s '^Xgc' 'git commit -m ""\C-b'
 
 # Copy current command to clipboard
 copy-command(){
@@ -192,19 +203,6 @@ function zle-line-init {
 zle -N zle-keymap-select
 zle -N zle-line-init
 
-# Yank to system clipboard
-# Use 'pbcopy' on macOS and 'xclip' on archlinux
-function vi-yank-to-clipboard() {
-  zle vi-yank
-  if [[ "$OSTYPE" == "darwin".* ]] then
-    print -rn -- "$CUTBUFFER" | pbcopy -i
-  else
-    print -rn -- "$CUTBUFFER" | xclip -selection clipboard
-  fi
-}
-zle -N vi-yank-to-clipboard 
-bindkey -M vicmd 'y' vi-yank-to-clipboard
-
 # Ensure the cursor shape is set correctly when starting zsh
 zle-keymap-select
 
@@ -233,9 +231,6 @@ bindkey ' ' magic-space
 if [[ -f /Users/sven.bergner/.dart-cli-completion/zsh-config.zsh ]] then 
   source /Users/sven.bergner/.dart-cli-completion/zsh-config.zsh 
 fi
-if [[ -f /opt/homebrew/share/zsh/site-functions ]]; then
-  fpath+=("/opt/homebrew/share/zsh/site-functions")
-fi
 ## [/Completion]
 
 export PATH="/opt/homebrew/opt/openjdk/bin:$PATH:$HOME/scripts"
@@ -245,11 +240,13 @@ if [[ -f /opt/homebrew/opt/asdf/libexec/asdf.sh ]] then
   source /opt/homebrew/opt/asdf/libexec/asdf.sh
 fi
 
-export GPG_TTY=$(tty)
+export GPG_TTY=$TTY
 
-eval "$(mise activate zsh)"
+# The mise hook runs before every prompt, so only activate it if mise manages any tools
+if [[ -d "${MISE_DATA_DIR:-$HOME/.local/share/mise}/installs" ]]; then
+  eval "$(mise activate zsh)"
+fi
 
-eval $(starship completions zsh)
 export PATH="$PATH:$HOME/.local/bin"
 
 if [[ -f ~/python.venv/bin/activate ]] then
