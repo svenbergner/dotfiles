@@ -3,24 +3,21 @@ tap "borghei/tap", trusted: true
 tap "btwld/fvm", "https://github.com/btwld/homebrew-fvm.git"
 tap "dotenvx/brew", trusted: true
 tap "hashicorp/tap", trusted: true
+tap "homebrew/cask"
 tap "lusingander/tap", trusted: true
 tap "veirt/veirt", "https://github.com/Veirt/homebrew-veirt", trusted: true
 # Simple, modern, secure file encryption
 brew "age"
+# Interpreted, interactive, object-oriented programming language
+brew "python@3.15"
 # Dependency manager for AI agent configuration
 brew "apm"
 # Record and share terminal sessions
 brew "asciinema"
 # Extendable version manager with support for Ruby, Node.js, Erlang & more
 brew "asdf"
-# Interpreted, interactive, object-oriented programming language
-brew "python@3.14"
-# Microsoft Azure CLI 2.0
-brew "azure-cli"
 # Bash shell debugger
 brew "bashdb"
-# C library of Git core methods that is re-entrant and linkable
-brew "libgit2"
 # Clone of cat(1) with syntax highlighting and Git integration
 brew "bat"
 # Bash scripts that integrate bat with various command-line tools
@@ -45,6 +42,8 @@ brew "cheat"
 brew "clang-format"
 # Cross-platform make
 brew "cmake"
+# Documentation for CMake
+brew "cmake-docs"
 # Console Matrix
 brew "cmatrix"
 # Dependency manager for Cocoa projects
@@ -77,6 +76,8 @@ brew "dust"
 brew "elixir"
 # XML 1.0 parser
 brew "expat"
+# C library of Git core methods that is re-entrant and linkable
+brew "libgit2"
 # Modern, maintained replacement for ls
 brew "eza"
 # Like neofetch, but much faster because written mostly in C
@@ -97,6 +98,8 @@ brew "fortune"
 brew "fvm"
 # Command-line fuzzy finder written in Go
 brew "fzf"
+# GNU database manager
+brew "gdbm"
 # GitHub command-line tool
 brew "gh"
 # Distributed revision control system
@@ -213,8 +216,14 @@ brew "pwgen"
 brew "pyright"
 # Simple, correct PEP 517 build frontend
 brew "python-build"
+# Interpreted, interactive, object-oriented programming language
+brew "python@3.14"
+# Python interface to gdbm
+brew "python-gdbm@3.14"
 # Python interface to Tcl/Tk
 brew "python-tk@3.14"
+# Interpreted, interactive, object-oriented programming language
+brew "python@3.10"
 # Interpreted, interactive, object-oriented programming language
 brew "python@3.12"
 # Generic machine emulator and virtualizer
@@ -287,11 +296,11 @@ brew "lusingander/tap/serie", trusted: true
 cask "android-studio"
 # Multi-track audio editor and recorder
 cask "audacity"
-# Tool to flash OS images to SD cards & USB drives
-cask "balenaetcher"
+# Microsoft Azure CLI 2.0
+cask "azure-cli"
 # E-books management software
 cask "calibre"
-# Anthropic's agentic coding tool that lives in your terminal
+# Terminal-based AI coding assistant
 cask "claude-code"
 # OpenAI's coding agent that runs in your terminal
 cask "codex"
@@ -299,8 +308,13 @@ cask "codex"
 cask "copilot-cli"
 # Software to layout and print images with Epson printers
 cask "epson-print-layout"
+# Tool to flash OS images to SD cards & USB drives
+cask "etcher"
+# Hack patched with Nerd Fonts developer icons
 cask "font-hack-nerd-font"
+# JetBrains Mono patched with Nerd Fonts developer icons
 cask "font-jetbrains-mono-nerd-font"
+# Icon-only font providing Nerd Fonts symbols for terminal fallback
 cask "font-symbols-only-nerd-font"
 # Free and open-source image editor
 cask "gimp"
@@ -326,5 +340,7 @@ cask "virtualbuddy"
 cask "vlc"
 # GPU-accelerated cross-platform terminal emulator and multiplexer
 cask "wezterm@nightly"
+# Native desktop client for WhatsApp
+cask "whatsapp"
 npm "@agentclientprotocol/claude-agent-acp"
 npm "neovim"
