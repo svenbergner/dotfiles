@@ -465,7 +465,7 @@ return {
          desc = '[N]eovim [N]ews',
          function()
             local neovim_news = Snacks.win({
-               file = vim.api.nvim_get_runtime_file('doc/news.txt', false)[1],
+               file = vim.fs.joinpath(vim.env.VIMRUNTIME, 'doc/news.txt'),
                width = 100,
                height = 0.8,
                border = 'rounded',
