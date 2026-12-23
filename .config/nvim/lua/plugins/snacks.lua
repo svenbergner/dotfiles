@@ -112,6 +112,172 @@ local indent_opts = {
    },
 }
 
+---@param name string Name of the plugin or 'Neovim'
+---@param dir string
+---@param file string Path relative to dir
+---@return snacks.picker.finder.Item
+local function doc_item(name, dir, file)
+   local filename = vim.fs.basename(file)
+   return {
+      text = name .. ' ' .. filename,
+      name = name,
+      filename = filename,
+      title = name .. ': ' .. filename,
+      file = vim.fs.joinpath(dir, file),
+   }
+end
+
+---Find documents in the root and doc directories of all installed plugins, including plugins that are not loaded yet.
+---@param names string[] Lowercase paths relative to the plugin directory, matched case-insensitively
+---@return snacks.picker.finder.Item[] items Sorted by plugin name, then by the order of names
+local function find_plugin_docs(names)
+   local plugins = require('lazy').plugins()
+   table.sort(plugins, function(a, b)
+      return a.name:lower() < b.name:lower()
+   end)
+
+   local items = {}
+   for _, plugin in ipairs(plugins) do
+      local found = {}
+      for _, subdir in ipairs({ '', 'doc/' }) do
+         for file in vim.fs.dir(vim.fs.joinpath(plugin.dir, subdir)) do
+            found[(subdir .. file):lower()] = subdir .. file
+         end
+      end
+      for _, name in ipairs(names) do
+         if found[name] then
+            items[#items + 1] = doc_item(plugin.name, plugin.dir, found[name])
+         end
+      end
+   end
+   return items
+end
+
+---Find the current news, the deprecations and the news of the previous release of Neovim.
+---@return snacks.picker.finder.Item[]
+local function find_neovim_news()
+   local version = vim.version()
+   local previous_news = ('doc/news-%d.%d.txt'):format(version.major, version.minor - 1)
+
+   local items = {}
+   for _, file in ipairs({ 'doc/news.txt', 'doc/deprecated.txt', previous_news }) do
+      if vim.uv.fs_stat(vim.fs.joinpath(vim.env.VIMRUNTIME, file)) then
+         items[#items + 1] = doc_item('Neovim', vim.env.VIMRUNTIME, file)
+      end
+   end
+   return items
+end
+
+---Fit the width of the current window to its longest line, limited to half of the screen width.
+local function fit_width()
+   local is_markdown = vim.bo.filetype == 'markdown'
+   local width = 0
+   for _, line in ipairs(vim.api.nvim_buf_get_lines(0, 0, -1, false)) do
+      if is_markdown then
+         line = line:gsub('%]%b()', ']') -- link targets are concealed
+      end
+      width = math.max(width, vim.fn.strdisplaywidth(line))
+   end
+
+   local win = vim.api.nvim_get_current_win()
+   width = width + vim.fn.getwininfo(win)[1].textoff
+   vim.api.nvim_win_set_width(win, math.min(width, math.floor(vim.o.columns / 2)))
+end
+
+---Open a document in a floating window or in a split of the current window.
+---@param item snacks.picker.finder.Item
+---@param position? 'bottom'|'right' Open in a horizontal or vertical split instead of a floating window
+local function open_doc(item, position)
+   -- The mappings belong to the buffer and outlive the window, so they have to act on the current window.
+   local function move_to(new_position)
+      return function()
+         local view = vim.fn.winsaveview()
+         vim.cmd.close()
+         open_doc(item, new_position)
+         vim.fn.winrestview(view)
+      end
+   end
+
+   local win = Snacks.win({
+      file = item.file,
+      position = position or 'float',
+      relative = position and 'win' or 'editor',
+      width = position and 0.5 or 100,
+      height = position and 0.5 or 0.8,
+      border = 'rounded',
+      footer_keys = true,
+      keys = {
+         q = {
+            function()
+               vim.cmd.close()
+            end,
+            desc = 'Close',
+         },
+         s = { move_to('bottom'), desc = 'Horizontal split' },
+         v = { move_to('right'), desc = 'Vertical split' },
+      },
+      wo = {
+         spell = false,
+         wrap = false,
+         signcolumn = 'yes',
+         statuscolumn = ' ',
+         conceallevel = 3,
+      },
+   })
+   if not position then
+      win:set_title(item.title, 'center')
+   elseif position == 'right' then
+      fit_width()
+   end
+end
+
+---Open a single document directly, otherwise select it in a picker with preview.
+---@param title string
+---@param items snacks.picker.finder.Item[]
+local function pick_doc(title, items)
+   if #items == 0 then
+      Snacks.notify.warn('No documents found for ' .. title)
+      return
+   end
+   if #items == 1 then
+      open_doc(items[1])
+      return
+   end
+
+   Snacks.picker.pick({
+      title = title,
+      items = items,
+      format = function(item)
+         return {
+            { item.name },
+            { ' ' },
+            { item.filename, 'SnacksPickerDir' },
+         }
+      end,
+      preview = 'file',
+      -- Also called by the default picker mappings <C-s> (split) and <C-v> (vsplit)
+      confirm = function(picker, item, action)
+         local position = ({ split = 'bottom', vsplit = 'right' })[action and action.cmd]
+         picker:close()
+         if item then
+            vim.schedule(function()
+               open_doc(item, position)
+            end)
+         end
+      end,
+   })
+end
+
+local function show_news()
+   local items = find_neovim_news()
+   vim.list_extend(items, find_plugin_docs({ 'doc/news.txt', 'news.md', 'changelog.md' }))
+   pick_doc('News', items)
+end
+
+local function show_readmes()
+   pick_doc('Plugin READMEs', find_plugin_docs({ 'readme.md', 'readme.markdown' }))
+end
+
 return {
    'folke/snacks.nvim',
    priority = 1000,
@@ -459,26 +625,17 @@ return {
          end,
          desc = 'Show spellings',
       },
-      -- Show latest Neovim News
+      -- Show latest Neovim and plugin News
       {
          '<leader>NN',
-         desc = '[N]eovim [N]ews',
-         function()
-            local neovim_news = Snacks.win({
-               file = vim.fs.joinpath(vim.env.VIMRUNTIME, 'doc/news.txt'),
-               width = 100,
-               height = 0.8,
-               border = 'rounded',
-               wo = {
-                  spell = false,
-                  wrap = false,
-                  signcolumn = 'yes',
-                  statuscolumn = ' ',
-                  conceallevel = 3,
-               },
-            })
-            neovim_news:set_title('Neovim News', 'center')
-         end,
+         show_news,
+         desc = '[N]eovim and plugin [N]ews',
+      },
+      -- Show READMEs of the installed plugins
+      {
+         '<leader>NR',
+         show_readmes,
+         desc = '[N]eovim plugin [R]EADMEs',
       },
       -- LSP
       {
