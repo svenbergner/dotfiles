@@ -176,8 +176,8 @@ return {
          left = { 'mark', 'sign' }, -- Priority of signs on the left (high to low)
          right = { 'fold', 'git' }, -- Priority of signs on the right (high to low)
          folds = {
-            open = true,            -- show open fold icons
-            git_hl = true,          -- Use Git Signs hl for fold icons
+            open = true, -- show open fold icons
+            git_hl = true, -- Use Git Signs hl for fold icons
          },
          git = {
             -- patterns to match Git signs
@@ -621,11 +621,11 @@ return {
             Snacks.toggle.inlay_hints():map('<leader>Th')
             Snacks.toggle.line_number():map('<leader>TL')
             Snacks.toggle
-                .option('background', { off = 'light', on = 'dark', name = 'Dark Background' })
-                :map('<leader>Tb')
+               .option('background', { off = 'light', on = 'dark', name = 'Dark Background' })
+               :map('<leader>Tb')
             Snacks.toggle
-                .option('conceallevel', { off = 0, on = vim.o.conceallevel > 0 and vim.o.conceallevel or 2 })
-                :map('<leader>Tc')
+               .option('conceallevel', { off = 0, on = vim.o.conceallevel > 0 and vim.o.conceallevel or 2 })
+               :map('<leader>Tc')
             Snacks.toggle.option('relativenumber', { name = 'Relative Number' }):map('<leader>Tl')
             Snacks.toggle.option('spell', { name = 'Spelling' }):map('<leader>Ts')
             Snacks.toggle.option('wrap', { name = 'Wrap' }):map('<leader>Tw')
