@@ -231,7 +231,6 @@ if [[ -f /Users/sven.bergner/.dart-cli-completion/zsh-config.zsh ]] then
 fi
 ## [/Completion]
 
-export PATH="/opt/homebrew/opt/openjdk/bin:$PATH:$HOME/scripts"
 export CPPFLAGS="-I/opt/homebrew/opt/openjdk/include"
 
 if [[ -f /opt/homebrew/opt/asdf/libexec/asdf.sh ]] then
@@ -250,3 +249,6 @@ export PATH="$PATH:$HOME/.local/bin"
 if [[ -f ~/python.venv/bin/activate ]] then
   source ~/python.venv/bin/activate
 fi
+
+# Must come after the venv: activating it again restores the PATH from before the first activation
+export PATH="/opt/homebrew/opt/openjdk/bin:$PATH:$HOME/scripts"
