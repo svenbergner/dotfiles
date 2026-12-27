@@ -25,7 +25,7 @@ function M.show_issue(error, params)
       return
    end
 
-   local uri_ok, file_path = pcall(vim.uri_to_fname, params.fileUri)
+   local uri_ok, file_path = pcall(vim.uri.to_fname, params.fileUri)
    if not uri_ok then
       notify_error('Could not open the SonarQube issue: invalid file URI.')
       return
