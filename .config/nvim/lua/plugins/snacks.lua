@@ -559,7 +559,7 @@ return {
       {
          '<leader>fn',
          function()
-            Snacks.picker.noice(noice_opts)
+            Snacks.picker.pick('noice', noice_opts)
          end,
          desc = '[f]ind [n]oice messages',
       },
@@ -587,7 +587,7 @@ return {
       {
          '<leader>ft',
          function()
-            Snacks.picker.todo_comments()
+            Snacks.picker.pick('todo_comments')
          end,
          desc = '[f]ind [t]odos',
       },
