@@ -9,6 +9,8 @@ inspiration or a starting point for your own config.
 The config is written in lua. External packages are getting installed and updated
 using the lazy.nvim package manager.
 
+LSP servers managed by mason. You can open mason with <leader>mm.
+
 # Recommended Youtube Videos
 
 ## Kickstarter
