@@ -66,7 +66,21 @@ ZVM_SYSTEM_CLIPBOARD_ENABLED=true
 zinit ice depth=1
 zinit light jeffreytse/zsh-vi-mode
 
-eval "$(starship init zsh)"
+# Cache the init code of a tool, renewed when its version or arguments change.
+# Remove ~/.cache/zsh-init to rebuild it manually.
+_cached_init() {
+  local bin=${commands[$1]}
+  [[ -n $bin ]] || return 0
+  local dir="${XDG_CACHE_HOME:-$HOME/.cache}/zsh-init"
+  local cache="$dir/${${(j:_:)@}//\//_}${${bin:A}//\//_}.zsh"
+  if [[ ! -s $cache || $bin -nt $cache ]]; then
+    mkdir -p "$dir"
+    "$@" >| "$cache.tmp" && mv -f "$cache.tmp" "$cache" && zcompile "$cache" || return 1
+  fi
+  source "$cache"
+}
+
+_cached_init starship init zsh --print-full-init
 
 # History
 HISTSIZE=100000
@@ -87,8 +101,8 @@ setopt autocd
 
 # If you come from bash you might have to change your $PATH.
 if [[ "$OSTYPE" =~ "darwin".* ]] then
-  export PATH="/usr/local/sbin:$PATH:/Users/sven.bergner/fvm/default/bin"
-  export CMAKE_ANDROID_NDK=/Users/sven.bergner/Library/Android/sdk/ndk/28.0.12674087
+  export PATH="/usr/local/sbin:$PATH:$HOME/fvm/default/bin"
+  export CMAKE_ANDROID_NDK=$HOME/Library/Android/sdk/ndk/28.0.12674087
 else
    export PATH=/home/bergner/Repos/flutter/bin/:$PATH
 fi
@@ -96,8 +110,8 @@ fi
 export PATH="$PATH:$HOME/.local/bin"
 
 # Shell integrations
-source <(fzf --zsh)
-source <(zoxide init --cmd cd zsh)
+_cached_init fzf --zsh
+_cached_init zoxide init --cmd cd zsh
 
 # -- Use fd instead of fzf --
 
@@ -226,8 +240,8 @@ bindkey ' ' magic-space
 
 ## [Completion]
 ## Completion scripts setup. Remove the following line to uninstall
-if [[ -f /Users/sven.bergner/.dart-cli-completion/zsh-config.zsh ]] then 
-  source /Users/sven.bergner/.dart-cli-completion/zsh-config.zsh 
+if [[ -f "$HOME/.dart-cli-completion/zsh-config.zsh" ]] then
+  source "$HOME/.dart-cli-completion/zsh-config.zsh"
 fi
 ## [/Completion]
 
@@ -238,11 +252,6 @@ if [[ -f /opt/homebrew/opt/asdf/libexec/asdf.sh ]] then
 fi
 
 export GPG_TTY=$TTY
-
-# The mise hook runs before every prompt, so only activate it if mise manages any tools
-if [[ -d "${MISE_DATA_DIR:-$HOME/.local/share/mise}/installs" ]]; then
-  eval "$(mise activate zsh)"
-fi
 
 export PATH="$PATH:$HOME/.local/bin"
 
