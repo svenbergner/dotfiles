@@ -115,7 +115,7 @@ local indent_opts = {
 ---@param name string Name of the plugin or 'Neovim'
 ---@param dir string
 ---@param file string Path relative to dir
----@return snacks.picker.finder.Item
+---@return snacks.picker.Item
 local function doc_item(name, dir, file)
    local filename = vim.fs.basename(file)
    return {
@@ -129,7 +129,7 @@ end
 
 ---Find documents in the root and doc directories of all installed plugins, including plugins that are not loaded yet.
 ---@param names string[] Lowercase paths relative to the plugin directory, matched case-insensitively
----@return snacks.picker.finder.Item[] items Sorted by plugin name, then by the order of names
+---@return snacks.picker.Item[] items Sorted by plugin name, then by the order of names
 local function find_plugin_docs(names)
    local plugins = require('lazy').plugins()
    table.sort(plugins, function(a, b)
@@ -154,7 +154,7 @@ local function find_plugin_docs(names)
 end
 
 ---Find the current news, the deprecations and the news of the previous release of Neovim.
----@return snacks.picker.finder.Item[]
+---@return snacks.picker.Item[]
 local function find_neovim_news()
    local version = vim.version()
    local previous_news = ('doc/news-%d.%d.txt'):format(version.major, version.minor - 1)
@@ -181,11 +181,11 @@ local function fit_width()
 
    local win = vim.api.nvim_get_current_win()
    width = width + vim.fn.getwininfo(win)[1].textoff
-   vim.api.nvim_win_set_width(win, math.min(width, math.floor(vim.o.columns / 2)))
+   vim.api.nvim_win_resize(win, math.min(width, math.floor(vim.o.columns / 2)), vim.api.nvim_win_get_height(win))
 end
 
 ---Open a document in a floating window or in a split of the current window.
----@param item snacks.picker.finder.Item
+---@param item snacks.picker.Item
 ---@param position? 'bottom'|'right' Open in a horizontal or vertical split instead of a floating window
 local function open_doc(item, position)
    -- The mappings belong to the buffer and outlive the window, so they have to act on the current window.
@@ -208,13 +208,14 @@ local function open_doc(item, position)
       footer_keys = true,
       keys = {
          q = {
+            'q',
             function()
                vim.cmd.close()
             end,
             desc = 'Close',
          },
-         s = { move_to('bottom'), desc = 'Horizontal split' },
-         v = { move_to('right'), desc = 'Vertical split' },
+         s = { 's', move_to('bottom'), desc = 'Horizontal split' },
+         v = { 'v', move_to('right'), desc = 'Vertical split' },
       },
       wo = {
          spell = false,
@@ -233,7 +234,7 @@ end
 
 ---Open a single document directly, otherwise select it in a picker with preview.
 ---@param title string
----@param items snacks.picker.finder.Item[]
+---@param items snacks.picker.Item[]
 local function pick_doc(title, items)
    if #items == 0 then
       Snacks.notify.warn('No documents found for ' .. title)
