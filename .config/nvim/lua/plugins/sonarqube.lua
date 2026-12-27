@@ -198,7 +198,7 @@ return {
 
             local root_path = params.rootPath
             if not root_path and params.rootUri then
-               root_path = vim.uri_to_fname(params.rootUri)
+               root_path = vim.uri.to_fname(params.rootUri)
             end
 
             local normalized_root = root_path and vim.fs.normalize(root_path)
