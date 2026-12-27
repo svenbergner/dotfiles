@@ -118,7 +118,6 @@ return {
          enable_git_status = true,
          enable_diagnostics = true,
          open_files_do_not_replace_types = { 'terminal', 'trouble', 'qf', 'dap-view-term' }, -- when opening files, do not use windows containing these filetypes or buftypes
-         use_libuv_file_watcher = true,
          source_selector = {
             winbar = true,
             status_line = true,
@@ -128,6 +127,7 @@ return {
          },
          filesystem = {
             follow_current_file = { enabled = true },
+            use_libuv_file_watcher = true, -- also refreshes the git status after external commits (e.g. lazygit)
             filtered_items = {
                hide_dotfiles = false,
                hide_gitignored = false,
