@@ -50,7 +50,7 @@ local function same_range(diagnostic, lsp_diagnostic)
 end
 
 local function clear_resolved_diagnostic(client, file_uri, issue_key, target)
-   local bufnr = vim.uri_to_bufnr(file_uri)
+   local bufnr = vim.uri.to_bufnr(file_uri)
    if not vim.api.nvim_buf_is_valid(bufnr) then
       return
    end

@@ -12,7 +12,7 @@ local function open_url(url)
 end
 
 local function encode_query_value(value)
-   return vim.uri_encode(value, 'rfc2396')
+   return vim.uri.encode(value, 'rfc2396')
 end
 
 local function get_client(bufnr)
