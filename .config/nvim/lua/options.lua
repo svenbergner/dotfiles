@@ -87,8 +87,8 @@ vim.opt.completeopt = 'menu,menuone,fuzzy,noinsert'
 
 -- Wild menu settings
 vim.opt.wildmenu = true
-vim.opt.wildmode = "longest:full"
-vim.opt.wildignore:append({ '*.docx', '*.jpg', '*.png', '*.gif', '*.pdf', '*.pyc', '*.exe', '*.flv', '*.img', '*.xlsx' })
+vim.opt.wildmode = 'longest:full'
+vim.opt.wildignore:append('*.docx,*.jpg,*.png,*.gif,*.pdf,*.pyc,*.exe,*.flv,*.img,*.xlsx')
 
 -- Spell checking settings
 -- Manual download at http://ftp.vim.org/vim/runtime/spell/

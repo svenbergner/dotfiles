@@ -52,7 +52,7 @@ function M.open(encoded_payload)
 
    local path = vim.uv.fs_realpath(payload.path)
    local path_stat = path and vim.uv.fs_stat(path) or nil
-   if not path_stat or path_stat.type ~= 'file' then
+   if not path or not path_stat or path_stat.type ~= 'file' then
       error(('document does not exist or is not a regular file: %s'):format(payload.path))
    end
 
@@ -67,7 +67,8 @@ function M.setup()
    end
 
    local socket_dir = vim.fn.stdpath('cache') .. '/remote-open'
-   vim.fn.mkdir(socket_dir, 'p', tonumber('700', 8))
+   vim.fn.mkdir(socket_dir, 'p', '0o700')
+
    vim.uv.fs_chmod(socket_dir, tonumber('700', 8))
 
    state.pane_id = tostring(vim.env.WEZTERM_PANE)
